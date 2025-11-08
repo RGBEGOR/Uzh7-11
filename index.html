@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Межнациональные отношения и толерантность в Узбекистане</title>
+  <link rel="shortcut icon" href="img/ico.png" type="image/png">
+  <style>
+    :root{
+      --bg:#0f1b2b; --card:#13243a; --text:#eaf0f8; --muted:#b7c3d6; --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35); --good:#51d68a; --bad:#ff6b6b;
+    }
+    *{box-sizing:border-box}
+    html,body{overflow-x:hidden}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg); color:var(--text);
+    }
+    header{background-color:var(--bg); color:#fff; padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid rgba(212,175,55,.35); position:sticky; top:0; z-index:5}
+    header img{width:65px; margin-right:10px; vertical-align:middle}
+    header h1{display:inline-block; font-size:22px; margin:0; line-height:1.25}
+
+    .container{padding:20px; max-width:1000px; margin:0 auto; background:var(--card);
+      border-radius:10px; box-shadow:var(--shadow)}
+
+    h2{color:#fff; margin-top:20px; font-size:25px; position:relative}
+    h2::after{content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent); border-radius:999px}
+    h3{margin:6px 0 8px; color:var(--gold); font-size:18px; letter-spacing:.2px}
+    p{font-size:18px; line-height:1.6}
+    .muted{color:var(--muted)}
+    ul{margin:8px 0 0 20px; font-size:18px}
+    ul li{margin:6px 0}
+
+    .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    @media (max-width:1000px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:680px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+    .card{background:#0f2136; border:1px solid rgba(212,175,55,.18); border-radius:12px; padding:14px}
+    .callout{border:1px solid rgba(212,175,55,.35); background:#0a1524; border-left:4px solid var(--gold);
+      border-radius:10px; padding:12px 14px; margin:12px 0}
+    .callout h3{margin:0 0 6px 0; font-size:18px; color:var(--gold); letter-spacing:.3px}
+
+    .image-container{text-align:center; margin:16px 0}
+    .image-container img{max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease; box-shadow:0 6px 16px rgba(0,0,0,.35)}
+    .image-container img:hover{transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45)}
+    .image-container .caption{margin-top:8px; font-size:14px; color:var(--muted)}
+
+    /* Галерея */
+    .image-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    @media (max-width:900px){.image-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.image-grid{grid-template-columns:1fr}}
+    .fig{position:relative; overflow:hidden; border-radius:12px; border:1px solid rgba(212,175,55,.18);
+      background:#0a1524}
+    .fig img{display:block; width:100%; height:220px; object-fit:cover; transition:transform .35s ease}
+    .fig:hover img{transform:scale(1.06)}
+    .cap{position:absolute; left:0; right:0; bottom:0; padding:8px 10px; font-size:14px;
+      color:#fff; background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));}
+
+    /* Таймлайн */
+    .timeline{position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:14px; margin:8px 0}
+    .timeline::before{content:""; position:absolute; left:0; right:0; top:22px; height:3px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:.9; border-radius:999px}
+    .tl-item{position:relative; padding-top:36px}
+    .tl-dot{position:absolute; top:14px; left:50%; transform:translateX(-50%);
+      width:14px; height:14px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px rgba(212,175,55,.2)}
+    .tl-date{font-size:14px; color:var(--muted); margin-bottom:2px; text-align:center}
+    .tl-title{font-weight:700; text-align:center}
+    .tl-text{font-size:15px; color:var(--muted); text-align:center}
+
+    @media (max-width:700px){
+      .container{padding:16px}
+      h2{font-size:22px}
+      p,ul{font-size:17px}
+      .timeline::before{display:none}
+      .tl-item{padding:0 0 0 22px; border-left:3px solid rgba(212,175,55,.35); margin-left:6px}
+      .tl-dot{left:0; top:6px; transform:none}
+      .tl-date,.tl-title,.tl-text{text-align:left}
+    }
+
+    /* Быстрые факты */
+    .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    @media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.stats{grid-template-columns:1fr}}
+    .stat{background:#0a1524; border:1px solid rgba(212,175,55,.18); border-radius:12px; padding:12px}
+    .stat b{font-size:22px; color:var(--gold)}
+    .stat small{display:block; color:var(--muted)}
+
+    .form-control{width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(212,175,55,.35);
+      background:#0a1524; color:var(--text)}
+    .btn{padding:10px 14px; background:transparent; border-radius:8px; border:1px solid var(--gold);
+      color:var(--text); cursor:pointer; transition:.2s ease; display:inline-flex; align-items:center}
+    .btn:hover{background:rgba(212,175,55,.1); transform:translateY(-1px)}
+    .q-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center}
+    .q-feedback{margin-top:6px; font-size:.95rem}
+    .ok{color:var(--good); font-weight:600}
+    .bad{color:var(--bad); font-weight:600}
+
+    footer{text-align:center; padding:10px; background-color:var(--bg); color:#fff;
+      margin-top:20px; border-top:1px solid rgba(212,175,55,.35)}
+
+    section{will-change:transform,opacity}
+    .reveal{opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .6s ease}
+    .reveal.inview{opacity:1; transform:none}
+  </style>
+</head>
+<body>
+<header>
+  <img src="./img/LOGO.png" alt="Логотип">
+  <h1>4.1.-4.3. Межнациональные отношения и толерантность в Узбекистане</h1>
+</header>
+
+<div class="container">
+
+  <!-- Суть и правовые основы -->
+  <section>
+    <h2>Суть и основы</h2>
+    <div class="grid-2">
+      <div class="card">
+        <ul>
+          <li><strong>Идея межнационального согласия</strong> — жить в мире и сотрудничестве, уважая язык, обычаи и традиции всех народов; антипод национализма и фашизма.</li>
+          <li><strong>130+</strong> наций и народностей — все граждане обладают равными правами и обязанностями.</li>
+          <li><strong>Толерантность</strong> — активное уважение и принятие различий, диалог вместо конфликта.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul>
+          <li><strong>Конституция РУз</strong>:
+            <div class="muted">
+              <em>Ст. 8</em> — народ составляют <strong>граждане РУз независимо от национальности</strong>;<br>
+              <em>Ст. 4</em> — уважение к языкам, обычаям и традициям; создание условий для их развития.
+            </div>
+          </li>
+          <li><strong>ЮНЕСКО (1995)</strong> — Декларация о принципах толерантности; <strong>16 ноября</strong> — Международный день толерантности.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:12px">
+      <div class="image-container"><img src="./img/S1.jpeg" alt="Конституция Узбекистана"><div class="caption">Правовые гарантии межнационального согласия</div></div>
+      <div class="image-container"><img src="./img/S2.png" alt="ЮНЕСКО"><div class="caption">Декларация ЮНЕСКО о толерантности (1995)</div></div>
+      <div class="image-container"><img src="./img/S3.jpg" alt="Диалог культур"><div class="caption">Диалог культур: общие ценности и взаимоуважение</div></div>
+    </div>
+  </section>
+
+  <!-- Быстрые факты -->
+  <section>
+    <h2>Цифры и факты</h2>
+    <div class="stats">
+      <div class="stat"><b>138</b><small>национально-культурных центров (НКЦ) по стране</small></div>
+      <div class="stat"><b>7</b><small>языков школьного обучения</small></div>
+      <div class="stat"><b>12</b><small>языков теле- и радиовещания</small></div>
+      <div class="stat"><b>10 → 138</b><small>рост НКЦ: 1992&nbsp;г. → сегодня</small></div>
+    </div>
+  </section>
+
+  <!-- Праздники и фестивали -->
+  <section>
+    <h2>Праздники и фестивали</h2>
+    <div class="card">
+      <p>НКЦ сохраняют и развивают традиции и обычаи. Республиканские фестивали и культурные дни укрепляют взаимное уважение: «Мы — дети единой семьи», «Узбекистан — наш общий дом», Масленица, Сабантуй, Сайил, Соллар, Оволь-тано, Чунд-це и др.</p>
+      <div class="image-grid">
+        <div class="fig"><img src="./img/F1.jpg" alt="Фестивали"><div class="cap">Фестивали НКЦ</div></div>
+        <div class="fig"><img src="./img/F2.jpeg" alt="Сабантуй"><div class="cap">Татарский Сабантуй</div></div>
+        <div class="fig"><img src="./img/F3.jpg" alt="Масленица"><div class="cap">Русская Масленица</div></div>
+        <div class="fig"><img src="./img/F4.jpeg" alt="Сайил"><div class="cap">Уйгурский Сайил</div></div>
+        <div class="fig"><img src="./img/F5.jpg" alt="Соллар"><div class="cap">Корейские торжества Соллар</div></div>
+        <div class="fig"><img src="./img/F6.jpg" alt="Парад единства"><div class="cap">«Узбекистан — наш общий дом»</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Образование и медиа подробно -->
+  <section>
+    <h2>Образование и медиа</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Школа и ВУЗы</h3>
+        <ul>
+          <li>Обучение на <strong>7</strong> языках: узбек., каракалпак., русский, казах., туркмен., таджик., кыргыз.</li>
+          <li>Во всех ВУЗах — студенты разных национальностей; программы по межкультурному диалогу.</li>
+        </ul>
+        <div class="image-container"><img src="./img/A1.jpg" alt="Класс"><div class="caption">Многоязычная школьная среда</div></div>
+      </div>
+      <div class="card">
+        <h3>Телерадио и печать</h3>
+        <ul>
+          <li>Теле- и радиопередачи на <strong>12</strong> языках, печатные издания — более чем на <strong>10</strong>.</li>
+          <li>Конкурсы к «Международному дню родного языка» и к дню придания узбекскому языку статуса государственного.</li>
+        </ul>
+        <div class="image-container"><img src="./img/A2.jpg" alt="Медиа на разных языках"><div class="caption">Медиа: многоязычие в действии</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Исторические эпизоды солидарности -->
+  <section>
+    <h2>Исторические эпизоды солидарности</h2>
+    <div class="grid-2">
+      <div class="card">
+        <ul>
+          <li>В тяжёлые годы репрессий и войны страна приняла депортированных народов: корейцев, немцев, крымских татар, поляков, греков и др.</li>
+          <li>Многие нашли здесь новый дом, выросли поколения граждан, для которых Узбекистан стал Родиной.</li>
+        </ul>
+        <div class="image-container"><img src="./img/A3.jpg" alt="Национальные костюмы"><div class="caption">Многообразие культур — общая гражданская идентичность</div></div>
+      </div>
+      <div class="card">
+        <ul>
+          <li>Общие государственные праздники объединяют всех граждан: День независимости, Навруз, День Конституции, 8 марта, 9 мая.</li>
+          <li>Координация: с 1992 г. — <strong>Интернациональный культурный центр</strong>, с 2017 г. — <strong>Комитет по межнациональным отношениям и дружественным связям с зарубежными странами</strong>.</li>
+        </ul>
+        <div class="image-container"><img src="./img/A4.jpg" alt="Интернациональный культурный центр"><div class="caption">Институции сотрудничества</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Новый этап -->
+  <section>
+    <h2>Новый этап</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Стратегия действий 2017–2021</strong> — приоритет: межнациональное согласие и религиозная терпимость.</li>
+        <li><strong>19.05.2017</strong> — учреждён <strong>Комитет по межнациональным отношениям и дружественным связям с зарубежными странами</strong> (на базе Интернационального культурного центра).</li>
+        <li>Задачи: поддержка НКЦ, международные культурные связи, просветительские проекты, популяризация языка и традиций.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Мини-таймлайн -->
+  <section id="timeline">
+    <h2>Мини-таймлайн</h2>
+    <div class="card">
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-date">1992</div>
+          <div class="tl-title">Интернациональный центр</div>
+          <div class="tl-text">Старт координации НКЦ (10 центров).</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-date">1995</div>
+          <div class="tl-title">Декларация ЮНЕСКО</div>
+          <div class="tl-text">16 ноября — День толерантности.</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-date">1999/2000</div>
+          <div class="tl-title">День родного языка</div>
+          <div class="tl-text">21 февраля — ежегодно.</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-date">2017</div>
+          <div class="tl-title">Комитет по межнац. отношениям</div>
+          <div class="tl-text">Новый институт поддержки НКЦ.</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-date">Сегодня</div>
+          <div class="tl-title">138 НКЦ</div>
+          <div class="tl-text">Сеть культурного диалога.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Галерея -->
+  <section>
+    <h2>Галерея</h2>
+    <div class="card">
+      <div class="image-grid">
+        <div class="fig"><img src="./img/G1.webp" alt="Дружба народов"><div class="cap">Дружба народов</div></div>
+        <div class="fig"><img src="./img/G2.jpg" alt="Сцена"><div class="cap">Сцена — общая культура</div></div>
+        <div class="fig"><img src="./img/G3.jpg" alt="Мастерская"><div class="cap">Творческие мастерские НКЦ</div></div>
+        <div class="fig"><img src="./img/G4.jpg" alt="Библиотека"><div class="cap">День родного языка</div></div>
+        <div class="fig"><img src="./img/G5.png" alt="Карта"><div class="cap">Карта НКЦ по регионам</div></div>
+        <div class="fig"><img src="./img/G6.jpg" alt="Семья"><div class="cap">Семья и традиции</div></div>
+        <div class="fig"><img src="./img/G7.jpg" alt="Рукопожатие"><div class="cap">Партнёрство и диалог</div></div>
+        <div class="fig"><img src="./img/G8.jpg" alt="Фестиваль ночью"><div class="cap">Ночной фестиваль</div></div>
+        <div class="fig"><img src="./img/G9.jpeg" alt="Молодёжь"><div class="cap">Молодёжь — послы мира</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Мини-практикум -->
+  <section id="quiz">
+    <h2>Мини-практикум</h2>
+    <div class="card">
+
+      <div class="q-item">
+        <p><strong>1.</strong> Кто составляет «народ Узбекистана» по <em>статье 8</em> Конституции?</p>
+        <div class="q-row">
+          <select id="q1" class="form-control">
+            <option value="">— выберите —</option>
+            <option value="false1">Национальное большинство</option>
+            <option value="true">Граждане Республики Узбекистан независимо от национальности</option>
+            <option value="false2">Только коренная нация</option>
+          </select>
+          <button class="btn" onclick="checkQ1()">Проверить</button>
+        </div>
+        <div id="q1fb" class="q-feedback"></div>
+      </div>
+
+      <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+      <div class="q-item">
+        <p><strong>2.</strong> Сколько национально-культурных центров действует сегодня?</p>
+        <div class="q-row">
+          <input id="q2" type="text" class="form-control" placeholder="Число (напр.: 138)">
+          <button class="btn" onclick="checkQ2()">Проверить</button>
+        </div>
+        <div id="q2fb" class="q-feedback"></div>
+      </div>
+
+      <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+      <div class="q-item">
+        <p><strong>3.</strong> На скольких языках ведётся школьное обучение?</p>
+        <div class="q-row">
+          <select id="q3" class="form-control">
+            <option value="">— выберите —</option>
+            <option value="5">5</option>
+            <option value="7">7</option>
+            <option value="12">12</option>
+          </select>
+          <button class="btn" onclick="checkQ3()">Проверить</button>
+        </div>
+        <div id="q3fb" class="q-feedback"></div>
+      </div>
+
+      <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+      <div class="q-item">
+        <p><strong>4.</strong> Когда отмечается <em>Международный день толерантности</em>?</p>
+        <div class="q-row">
+          <input id="q4" type="text" class="form-control" placeholder="Напр.: 16 ноября">
+          <button class="btn" onclick="checkQ4()">Проверить</button>
+        </div>
+        <div id="q4fb" class="q-feedback"></div>
+      </div>
+
+      <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+      <div class="q-item">
+        <p><strong>5.</strong> Как называется орган, созданный в 2017 году для развития межнациональных отношений?</p>
+        <div class="q-row">
+          <input id="q5" type="text" class="form-control" placeholder="Ключевые слова: «Комитет… межнациональным отношениям…»">
+          <button class="btn" onclick="checkQ5()">Проверить</button>
+        </div>
+        <div id="q5fb" class="q-feedback"></div>
+      </div>
+
+      <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+      <div class="q-item">
+        <p><strong>6.</strong> На скольких языках ведётся теле- и радиовещание в Узбекистане?</p>
+        <div class="q-row">
+          <select id="q6" class="form-control">
+            <option value="">— выберите —</option>
+            <option value="7">7</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+          </select>
+          <button class="btn" onclick="checkQ6()">Проверить</button>
+        </div>
+        <div id="q6fb" class="q-feedback"></div>
+      </div>
+
+      <hr style="border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),transparent);margin:12px 0;">
+
+      <div class="q-item">
+        <p><strong>7.</strong> Сколько НКЦ действовало в 1992 году?</p>
+        <div class="q-row">
+          <input id="q7" type="text" class="form-control" placeholder="Напр.: 10">
+          <button class="btn" onclick="checkQ7()">Проверить</button>
+        </div>
+        <div id="q7fb" class="q-feedback"></div>
+      </div>
+
+    </div>
+    <p class="muted" style="margin-top:10px;">Подсказка: см. разделы «Цифры и факты», «Образование и медиа», «Новый этап».</p>
+  </section>
+
+</div>
+
+<footer>
+  &copy; Материал подготовлен при поддержке ChatGPT 2025–2026 Leader - Межнациональное согласие и толерантность • Узбекистан
+</footer>
+
+<script>
+  const norm = s => (s||'').toLowerCase()
+    .replaceAll('ё','е').replaceAll('—','-').replaceAll('–','-')
+    .replace(/\s+/g,' ').trim();
+
+  function checkQ1(){
+    const v = document.getElementById('q1').value;
+    const fb = document.getElementById('q1fb');
+    if(!v){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+    fb.innerHTML = (v==='true')
+      ? '<span class="ok">Верно!</span> Народ — это все граждане РУз, вне зависимости от национальности.'
+      : '<span class="bad">Нет.</span> Посмотрите формулировку статьи 8.';
+  }
+
+  function checkQ2(){
+    const v = norm(document.getElementById('q2').value);
+    const fb = document.getElementById('q2fb');
+    if(!v){ fb.innerHTML = '<span class="bad">Введите число.</span>'; return; }
+    fb.innerHTML = /(138)/.test(v)
+      ? '<span class="ok">Да!</span> Сегодня действует <strong>138</strong> НКЦ.'
+      : '<span class="bad">Мимо.</span> Подумайте о числе больше сотни.';
+  }
+
+  function checkQ3(){
+    const v = document.getElementById('q3').value;
+    const fb = document.getElementById('q3fb');
+    if(!v){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+    fb.innerHTML = (v==='7')
+      ? '<span class="ok">Точно!</span> Обучение ведётся на <strong>7</strong> языках.'
+      : '<span class="bad">Не так.</span> Подсказка: меньше 10.';
+  }
+
+  function checkQ4(){
+    const v = norm(document.getElementById('q4').value);
+    const fb = document.getElementById('q4fb');
+    if(!v){ fb.innerHTML = '<span class="bad">Укажите дату.</span>'; return; }
+    const ok = v.includes('16') && (v.includes('нояб') || v.match(/\.?11\b/));
+    fb.innerHTML = ok
+      ? '<span class="ok">Верно!</span> <strong>16 ноября</strong>.'
+      : '<span class="bad">Неверно.</span> Это середина ноября.';
+  }
+
+  function checkQ5(){
+    const v = norm(document.getElementById('q5').value);
+    const fb = document.getElementById('q5fb');
+    if(!v){ fb.innerHTML = '<span class="bad">Введите название органа.</span>'; return; }
+    const ok = v.includes('комитет') && v.includes('межнацион');
+    fb.innerHTML = ok
+      ? '<span class="ok">Верно!</span> Комитет по межнациональным отношениям и дружественным связям с зарубежными странами.'
+      : '<span class="bad">Чуть иначе.</span> В ответе должно быть: «Комитет… межнациональным отношениям…».';
+  }
+
+  function checkQ6(){
+    const v = document.getElementById('q6').value;
+    const fb = document.getElementById('q6fb');
+    if(!v){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+    fb.innerHTML = (v==='12')
+      ? '<span class="ok">Верно!</span> Передачи выходят на <strong>12</strong> языках.'
+      : '<span class="bad">Нет.</span> Подумайте о числе больше десяти.';
+  }
+
+  function checkQ7(){
+    const v = norm(document.getElementById('q7').value);
+    const fb = document.getElementById('q7fb');
+    if(!v){ fb.innerHTML = '<span class="bad">Введите число.</span>'; return; }
+    fb.innerHTML = /(10)/.test(v)
+      ? '<span class="ok">Да!</span> В 1992 году действовало <strong>10</strong> НКЦ.'
+      : '<span class="bad">Не то.</span> Подсказка: двузначное, но маленькое.';
+  }
+
+  // Плавное появление
+  const sections = Array.from(document.querySelectorAll('section'));
+  sections.forEach(s => s.classList.add('reveal'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('inview'); io.unobserve(e.target); }});
+  }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
+
+
+
